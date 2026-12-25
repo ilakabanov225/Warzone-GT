@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07140e">
+  <title>WARZONE GT — Tactical Action</title>
+  <style>
+    :root{--bg:#020804;--panel:#07130b;--panel2:#0a1c10;--green:#39d96b;--muted:#9aafa0;--line:#183b25}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 78% 8%,#0b2815 0,transparent 36%),radial-gradient(ellipse at 8% 55%,#07190d 0,transparent 38%),var(--bg);color:#f2f7f2;font-family:Inter,system-ui,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#59f28a,#126333);display:grid;place-items:center;color:#06110b;font-weight:1000}
+    nav{display:flex;gap:28px;color:var(--muted);font-size:14px}nav a:hover{color:var(--green)}
+    .hero{padding:88px 0 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+    h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:18px 0}h1 span{color:var(--green)}
+    .lead{max-width:560px;color:var(--muted);font-size:17px;line-height:1.7}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 18px}
+    .btn{padding:15px 22px;border-radius:12px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
+    .primary{background:var(--green);color:#06110b;box-shadow:0 8px 30px #42e47725}.primary:hover{transform:translateY(-2px);box-shadow:0 12px 35px #42e47745}
+    .secondary{border:1px solid var(--line);background:#ffffff08}.secondary:hover{border-color:var(--green)}
+    .hint{font-size:12px;color:#829587}
+    .visual{min-height:390px;border:1px solid #2c5439;border-radius:28px;background:linear-gradient(145deg,#0b2412,#061009 68%);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0008}
+    .visual:before,.visual:after{content:"";position:absolute;border:1px solid #64f28a25;border-radius:50%;width:330px;height:330px}
+    .visual:after{width:440px;height:440px}
+    .cross{position:relative;width:190px;height:190px;border:1px solid #70f49788;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#3ce97822,transparent 65%);z-index:1}
+    .cross strong{font-size:58px;color:var(--green);text-shadow:0 0 30px #42e47777;letter-spacing:-5px}
+    .visual-label{position:absolute;bottom:24px;left:25px;color:#c5d8ca;font-size:12px;letter-spacing:2px}
+    section{padding:54px 0}.section-title{font-size:32px;letter-spacing:-1px;margin:0 0 12px}.section-sub{color:var(--muted);margin:0 0 28px;line-height:1.6}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#09170d,#040b06)}
+    .icon{width:42px;height:42px;border-radius:12px;background:#42e47718;color:var(--green);display:grid;place-items:center;font-size:20px;margin-bottom:18px}
+    .card h3{margin:0 0 9px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+    .download{border:1px solid #356445;border-radius:24px;padding:34px;background:linear-gradient(110deg,#0b2814,#061009);display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .download p{color:#bfd0c2;line-height:1.6;margin-bottom:0}.tag{display:inline-block;border:1px solid #4b8a5d;color:#a6f5bb;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:1px}
+    .faq{max-width:780px}.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);line-height:1.6}
+    footer{border-top:1px solid #ffffff12;padding:25px 0;color:#829587;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    /* WARZONE GT visual upgrade */
+
+
+
+    .newyear-banner{
+      min-height:43px;padding:9px 4%;display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;
+      background:linear-gradient(90deg,#06150a,#12351a 48%,#06150a);
+      border-top:1px solid #347a43;border-bottom:1px solid #347a43;
+      box-shadow:0 0 25px #39d96b18,inset 0 0 22px #39d96b0b;
+      color:#dfffe5;font-size:10px;font-weight:900;letter-spacing:1.8px;text-align:center
+    }
+    .ny-label{color:#8ceca4;font-size:9px}
+    .newyear-banner strong{color:#fff;font-size:11px;text-shadow:0 0 14px #39d96b66}
+    .ny-message{color:#8fffa8}
+    .ny-spark{color:#b6ffca;text-shadow:0 0 12px #72ff98;font-size:15px;animation:ny-glow 2s ease-in-out infinite alternate}
+    .newyear-greeting{
+      display:table;margin-top:17px;padding:7px 11px;border:1px solid #3c8150;
+      background:linear-gradient(90deg,#0b2412,#0b1a0e);color:#c6fbd1;
+      font-size:9px;font-weight:900;letter-spacing:2px;box-shadow:0 0 18px #39d96b16
+    }
+    .newyear-greeting span{color:#5ce780}
+    body:before{
+      content:"❄     ✦       ❄          ✧       ❄";
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:4;pointer-events:none;
+      color:#baffc8;opacity:.13;font-size:17px;letter-spacing:18px;line-height:125px;
+      text-shadow:0 0 10px #39d96b;white-space:pre-wrap;
+      animation:ny-fall 18s linear infinite
+    }
+    @keyframes ny-fall{0%{transform:translateY(-100px)}100%{transform:translateY(100vh)}}
+    @keyframes ny-glow{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.08)}}
+    @media(max-width:600px){
+      .newyear-banner{gap:7px;padding:9px 5px;font-size:9px;letter-spacing:1px}
+      .newyear-banner strong{font-size:10px}
+      .newyear-greeting{font-size:8px;letter-spacing:1.4px}
+    }
+
+    .top-ticker{height:31px;background:#010502;border-bottom:1px solid #16351f;color:#78927d;font-size:9px;font-weight:900;letter-spacing:1.7px}
+    .top-ticker-inner{width:min(1120px,92%);height:100%;margin:auto;display:flex;align-items:center;gap:12px}
+    .ticker-live{color:#7ff39b;display:flex;align-items:center;gap:7px}
+    .ticker-live i{width:6px;height:6px;border-radius:50%;background:#39d96b;box-shadow:0 0 9px #39d96b;display:inline-block}
+    .ticker-divider{color:#31583a}
+    .ticker-spacer{flex:1}
+    .ticker-coords{color:#58725e}
+    .intel-chip{display:inline-flex;align-items:center;gap:9px;margin-top:8px;padding:8px 11px;border:1px solid #285234;background:linear-gradient(90deg,#0b2111,#061009);color:#9db6a2;font-size:9px;letter-spacing:1.8px;font-weight:900}
+    .intel-icon{font-size:17px;color:var(--green)}
+    .intel-chip b{color:var(--green);border-left:1px solid #285234;padding-left:9px}
+    header{border-bottom:1px solid #183b25}
+    .hero{isolation:isolate}
+    .hero:before{width:420px;height:420px;border-color:#39d96b10;left:48%;top:7%}
+    .hero:after{background:
+      linear-gradient(90deg,#020804 0%,#020804ee 33%,#02080455 72%,#020804aa 100%),
+      repeating-linear-gradient(0deg,transparent 0 47px,#39d96b08 48px),
+      repeating-linear-gradient(90deg,transparent 0 47px,#39d96b08 48px)}
+    .visual{outline:1px solid #39d96b13;outline-offset:7px}
+    .visual-top{padding-bottom:12px;border-bottom:1px solid #39d96b20}
+    .visual-label{border-top:1px solid #39d96b25;padding-top:13px}
+    .mission-strip{position:relative}
+    .mission-strip:before{content:"";position:absolute;top:-2px;left:0;width:90px;height:2px;background:#39d96b;box-shadow:0 0 15px #39d96b}
+    .section-title{text-transform:uppercase}
+    .download{background:
+      linear-gradient(105deg,#0b2814eF,#061009f2),
+      repeating-linear-gradient(135deg,transparent 0 16px,#39d96b08 17px 18px)}
+    @media(max-width:760px){
+      .top-ticker-inner{font-size:8px;letter-spacing:1px}
+      .ticker-coords{display:none}
+      .intel-chip{margin-top:5px}
+    }
+
+    .hero{min-height:620px;padding-top:74px;padding-bottom:76px;position:relative}
+    .hero:after{content:"";position:absolute;inset:0 -4vw;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#020804 0%,#020804ee 34%,#02080430 100%)}
+    .hero-kicker,.section-overline{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#83a78d}
+    .hero-kicker span{color:var(--green)}
+    h1{font-size:clamp(58px,8.8vw,112px);line-height:.84;letter-spacing:-5px;margin:24px 0 18px;font-weight:1000}
+    .hero-rule{display:flex;align-items:center;gap:12px;margin:24px 0;color:#8aa08e;font-size:10px;letter-spacing:2.3px;font-weight:900}
+    .hero-rule i{display:block;width:48px;height:2px;background:var(--green);box-shadow:0 0 15px #39d96b}
+    .hero .lead{max-width:500px;font-size:16px}
+    .visual{min-height:450px;border-radius:4px;border:1px solid #244c30;background:linear-gradient(135deg,#102718aa,#020804dd),radial-gradient(ellipse at 50% 45%,#245b31,#061009 68%);clip-path:polygon(0 0,94% 0,100% 7%,100% 100%,6% 100%,0 93%);position:relative}
+    .visual:before{width:360px;height:360px;border-color:#50e87b30}
+    .visual:after{width:500px;height:500px;border-color:#50e87b16}
+    .visual-top{position:absolute;top:22px;left:25px;right:25px;display:flex;justify-content:space-between;color:#91a997;font-size:9px;letter-spacing:2px;font-weight:900}
+    .live-dot{color:#69ed8c}.live-dot:first-letter{font-size:8px}
+    .radar{width:230px;height:230px;border:1px solid #56e77c66;border-radius:50%;position:relative;display:grid;place-items:center;background:repeating-radial-gradient(circle,transparent 0 36px,#5be68120 37px 38px),linear-gradient(90deg,transparent 49.7%,#5be68122 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#5be68122 50%,transparent 50.3%);box-shadow:0 0 60px #39d96b17}
+    .radar:before,.radar:after{content:"";position:absolute;background:#58e77a33}
+    .radar:before{width:1px;height:100%}.radar:after{height:1px;width:100%}
+    .radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#45df6b38 100%);animation:radar-spin 5s linear infinite}
+    .radar-core{z-index:1;font-size:65px;font-weight:1000;letter-spacing:-6px;color:#75f394;text-shadow:0 0 28px #39d96b}
+    .radar-mark{position:absolute;z-index:2;font-size:9px;color:#b8ffc8;background:#0b2412;border:1px solid #4de779;padding:4px 5px}
+    .mark-a{top:22%;right:18%}.mark-b{bottom:22%;left:18%}.mark-c{top:48%;right:4%}
+    .visual-label{left:25px;right:25px;bottom:22px;display:flex;flex-direction:column;gap:7px;color:#91a997;font-size:9px;letter-spacing:2px}
+    .visual-label strong{font-size:14px;color:#f1fff3;letter-spacing:1.4px}
+    .visual-label strong span{color:var(--green)}
+    .scanline{position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#b5ffc2 4px,transparent 5px)}
+    @keyframes radar-spin{to{transform:rotate(360deg)}}
+    .mission-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #23462d;border-bottom:1px solid #23462d;background:#061009;margin-top:8px}
+    .mission-strip>div{padding:18px 22px;border-right:1px solid #1b3824;display:flex;flex-direction:column;gap:7px}
+    .mission-strip>div:last-child{border:0}
+    .mission-strip small{font-size:9px;letter-spacing:2px;color:#718b77;font-weight:900}
+    .mission-strip strong{font-size:12px;letter-spacing:1px;color:#e3f1e6}
+    .status-pip{display:inline-block;width:7px;height:7px;border-radius:50%;background:#48e879;box-shadow:0 0 10px #48e879;margin-right:6px}
+    section{padding-top:76px;padding-bottom:76px}
+    .section-overline{margin-bottom:13px;color:var(--green)}
+    .section-title{font-size:clamp(27px,4vw,40px);font-weight:950;letter-spacing:-1.5px}
+    .cards{gap:12px}
+    .card{border-radius:3px;position:relative;overflow:hidden;padding:26px 23px;background:linear-gradient(145deg,#0a1a0e,#040a06)}
+    .card:after{content:"";position:absolute;top:0;left:0;width:38px;height:2px;background:var(--green);box-shadow:0 0 14px #39d96b}
+    .card h3{font-size:16px;letter-spacing:.3px}
+    .card p{font-size:13px}
+    .icon{border-radius:3px}
+    .download{border-radius:3px;position:relative;overflow:hidden}
+    .download:after{content:"WZ / GT";position:absolute;right:24%;top:-26px;font-size:110px;font-weight:1000;color:#ffffff06;pointer-events:none}
+    .download>*{position:relative;z-index:1}
+    .btn{border-radius:3px;text-transform:uppercase;letter-spacing:.7px;font-size:12px}
+    .primary{font-weight:950}
+    .secondary{border-radius:3px}
+    .faq details{border-color:#1b3824}
+    footer{letter-spacing:.4px}
+    @media(max-width:760px){
+      .hero{min-height:0;padding-top:52px;padding-bottom:44px}
+      .hero:after{background:linear-gradient(90deg,#020804 0%,#020804d9 100%)}
+      h1{font-size:68px;letter-spacing:-4px}
+      .visual{min-height:330px}
+      .mission-strip{grid-template-columns:repeat(2,1fr)}
+      .mission-strip>div:nth-child(2){border-right:0}
+      .mission-strip>div:nth-child(-n+2){border-bottom:1px solid #1b3824}
+      section{padding-top:55px;padding-bottom:55px}
+    }
+
+    body{background-attachment:fixed}
+    header{position:relative;z-index:5;backdrop-filter:blur(14px)}
+    .logo{box-shadow:0 0 24px #39d96b35;border:1px solid #79ffa044}
+    .brand{font-size:14px}
+    .hero{position:relative}
+    .hero:before{content:"";position:absolute;left:-9%;top:12%;width:310px;height:310px;border:1px solid #39d96b12;border-radius:50%;pointer-events:none}
+    h1{font-weight:950;text-shadow:0 8px 40px #000}
+    h1 span{ text-shadow:0 0 34px #39d96b35}
+    .lead{color:#b0c2b4}
+    .visual{box-shadow:0 28px 90px #000b,inset 0 0 55px #39d96b0b}
+    .visual:before,.visual:after{border-color:#39d96b20;box-shadow:0 0 35px #39d96b08}
+    .cross{box-shadow:0 0 55px #39d96b18,inset 0 0 40px #39d96b12}
+    .cross strong{font-size:66px}
+    .card{transition:transform .22s ease,border-color .22s ease,background .22s ease}
+    .card:hover{transform:translateY(-5px);border-color:#39d96b70;background:linear-gradient(145deg,#0c2111,#050d07)}
+    .icon{box-shadow:inset 0 0 18px #39d96b12}
+    .primary{box-shadow:0 8px 34px #39d96b24, inset 0 1px #ffffff35}
+    .primary:hover{filter:brightness(1.08)}
+    .secondary{backdrop-filter:blur(10px)}
+    .download{box-shadow:0 22px 65px #0006,inset 0 1px #ffffff0a}
+    .tag{background:#39d96b0b}
+    .faq details[open] summary{color:var(--green)}
+    footer{color:#718676}
+    @media(max-width:760px){.hero{padding-top:48px}.visual{border-radius:22px}.download{padding:25px}}
+
+    @media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding:60px 0 35px}.visual{min-height:280px}.cards{grid-template-columns:1fr}.download{align-items:flex-start;flex-direction:column}h1{letter-spacing:-2px}}
+  </style>
+</head>
+<body>
+  <div class="top-ticker">
+  <div class="top-ticker-inner">
+    <span class="ticker-live"><i></i> SYSTEM ONLINE</span>
+    <span class="ticker-divider">/</span>
+    <span>WARZONE GT FIELD NETWORK</span>
+    <span class="ticker-spacer"></span>
+    <span class="ticker-coords">SECTOR 07 · 56°57' N / 24°06' E</span>
+  </div>
+</div>
+
+
+  <div class="newyear-banner">
+    <span class="ny-spark">✦</span>
+    <span class="ny-label">SPECIAL EVENT</span>
+    <strong>НОВОГОДНЯЯ ОПЕРАЦИЯ</strong>
+    <span class="ny-message">С НОВЫМ 2027 ГОДОМ!</span>
+    <span class="ny-spark">✦</span>
+  </div>
+
+  <header class="wrap">
+    <a class="brand" href="#"><span class="logo">W</span><span>WARZONE <span style="color:var(--green)">GT</span></span></a>
+    <nav><a href="#about">О проекте</a><a href="#features">Особенности</a><a href="#download">Скачать</a><a href="#faq">FAQ</a></nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> WARZONE GT // ОПЕРАЦИЯ НАЧАЛАСЬ</div>
+        <div class="hero-kicker">TACTICAL ACTION EXPERIENCE <span>•</span> ANDROID</div><div class="newyear-greeting">❄ WINTER UPDATE <span>// 2027</span> ❄</div><div class="intel-chip"><span class="intel-icon">⌖</span><span>FIELD INTEL // CLASSIFIED</span><b>WZ-07</b></div><h1>WARZONE<br><span>GT</span></h1><div class="hero-rule"><i></i><span>DEPLOY • SURVIVE • DOMINATE</span></div>
+        <p class="lead">Войди в эпицентр событий. Изучи проект, следи за обновлениями и подготовься к высадке. Твоя следующая операция начинается здесь.</p>
+        <div class="actions">
+          <a class="btn primary" href="#download">⬇ Скачать для Android</a>
+          <a class="btn secondary" href="#about">Подробнее о проекте</a>
+        </div>
+        <div class="hint">Android · APK · Перед установкой проверьте источник файла</div>
+      </div>
+      <div class="visual" aria-label="Декоративная графика Warzone GT">
+        <div class="scanline"></div><div class="radar"><div class="radar-sweep"></div><span class="radar-core">GT</span><b class="radar-mark mark-a">A1</b><b class="radar-mark mark-b">B4</b><b class="radar-mark mark-c">X</b></div><div class="visual-top"><span>LIVE OPERATION</span><span class="live-dot">● ONLINE</span></div><div class="visual-label"><span>SECTOR 07 / UNKNOWN TERRITORY</span><strong>WZ<span>GT</span> — FIELD COMMAND</strong></div>
+      </div>
+    </div>
+
+
+    <div class="wrap mission-strip">
+      <div><small>ОПЕРАЦИЯ</small><strong>WARZONE GT</strong></div>
+      <div><small>СТАТУС</small><strong><span class="status-pip"></span> ГОТОВНОСТЬ</strong></div>
+      <div><small>ПЛАТФОРМА</small><strong>ANDROID</strong></div>
+      <div><small>ПРОТОКОЛ</small><strong>DEPLOYMENT</strong></div>
+    </div>
+
+    <section class="wrap" id="about">
+      <div class="section-overline">01 / MISSION BRIEFING</div><h2 class="section-title">ГОТОВ ВОЙТИ В ЗОНУ?</h2>
+      <p class="section-sub">Всё о Warzone GT в одном месте: информация о проекте, важные обновления и быстрый доступ к мобильной версии.</p>
+      <div class="cards" id="features">
+        <article class="card"><div class="icon">⚡</div><h3>Быстрый доступ</h3><p>Все основные ссылки и информация о проекте собраны в одном месте.</p></article>
+        <article class="card"><div class="icon">📱</div><h3>Для Android</h3><p>Отдельный блок для APK-файла и кратких инструкций по установке.</p></article>
+        <article class="card"><div class="icon">🛡</div><h3>Безопасность</h3><p>Скачивайте установщик только из доверенного источника и проверяйте файл перед запуском.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="download">
+      <div class="download">
+        <div><span class="tag">ANDROID APPLICATION</span><div class="section-overline">02 / DEPLOYMENT</div><h2 class="section-title" style="margin-top:14px">Скачать Warzone GT</h2><p>Кнопка загрузки будет работать после добавления настоящей ссылки на APK-файл.</p></div>
+        <a class="btn primary" href="https://example.com/warzone-gt.apk" onclick="event.preventDefault();alert('Добавьте сюда настоящую ссылку на APK-файл Warzone GT.');">⬇ Скачать APK</a>
+      </div>
+      <p class="hint" style="margin:12px 4px 0">Версия: добавьте номер версии · Размер: добавьте размер файла · Обновлено: добавьте дату</p>
+    </section>
+
+    <section class="wrap faq" id="faq">
+      <h2 class="section-title">Частые вопросы</h2>
+      <details><summary>Как установить APK?</summary><p>Скачайте APK из доверенного источника, откройте файл на Android и следуйте подсказкам системы. Разрешайте установку только если уверены в происхождении файла.</p></details>
+      <details><summary>Почему кнопка пока не скачивает приложение?</summary><p>Для настоящей загрузки нужно заменить демонстрационную ссылку на прямую ссылку на ваш APK-файл.</p></details>
+      <details><summary>Где узнать об обновлениях?</summary><p>Добавьте сюда официальную группу, канал или страницу новостей проекта.</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 WARZONE GT. Все права защищены.</span><span>Неофициальный шаблон сайта · Добавьте свои контакты и ссылки</span></footer>
+</body>
+</html>
